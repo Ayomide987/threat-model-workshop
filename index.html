@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threat Model Workshop — STRIDE-per-element lab</title>
+<meta name="description" content="Interactive STRIDE threat-modelling workshop: fictional system templates, SVG data-flow diagrams, risk scoring, ASVS-mapped mitigations and a Markdown report export. Lab project by Ayomide Titus Alonge.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <p class="eyebrow">Lab project · Cybersecurity track · Fictional templates</p>
+    <h1>Threat Model Workshop</h1>
+    <p class="sub">STRIDE-per-element over a data-flow diagram. Pick a fictional system, work the generated threats, score likelihood × impact, choose ASVS-mapped mitigations, and export the report.</p>
+  </div>
+  <div class="actions">
+    <button id="exportBtn" class="primary" type="button">Export Markdown report</button>
+    <button id="copyBtn" type="button">Copy report</button>
+  </div>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="pickHeading">
+    <h2 id="pickHeading">1 · Pick a fictional system</h2>
+    <div id="templatePicker" class="templates" role="radiogroup" aria-label="System template"></div>
+    <p id="templateSummary" class="muted"></p>
+    <p class="muted small">All three systems are invented for this workshop. The fintech wallet ships with a fully worked example so a facilitator can show a finished model first; the other two start blank.</p>
+    <div class="row">
+      <button id="resetBtn" type="button">Reset this template</button>
+      <span id="saveState" class="muted small" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="dfdHeading">
+    <h2 id="dfdHeading">2 · Data-flow diagram</h2>
+    <p class="muted small">Actors (rounded), processes (rectangles), data stores (cylinders), flows (labelled arrows), trust boundaries (dashed). Click an element to filter the worksheet to it.</p>
+    <div class="dfd-wrap"><svg id="dfd" viewBox="0 0 860 460" role="img" aria-label="Data-flow diagram"></svg></div>
+    <div class="legend">
+      <span><i class="sw actor"></i>Actor</span>
+      <span><i class="sw process"></i>Process</span>
+      <span><i class="sw store"></i>Data store</span>
+      <span><i class="sw boundary"></i>Trust boundary</span>
+      <button id="clearFilter" type="button" class="linklike" hidden>Clear element filter</button>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card" aria-labelledby="summaryHeading">
+      <h2 id="summaryHeading">Risk summary</h2>
+      <div id="summary"></div>
+    </div>
+    <div class="card" aria-labelledby="matrixHeading">
+      <h2 id="matrixHeading">Likelihood × impact matrix</h2>
+      <p class="muted small">Assessed threats by inherent risk. Rows = likelihood, columns = impact.</p>
+      <div id="matrix"></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="sheetHeading">
+    <h2 id="sheetHeading">3 · STRIDE worksheet</h2>
+    <p class="muted small">Every applicable STRIDE category is generated per element — coverage is systematic, judgement is yours. Score inherent risk, pick a mitigation (mapped to OWASP ASVS-style control areas — mapped, not certified), then score residual risk assuming the mitigation is implemented <em>and tested</em>.</p>
+    <div class="row">
+      <label>Show
+        <select id="bandFilter">
+          <option value="">All bands</option>
+          <option>Critical</option><option>High</option><option>Medium</option><option>Low</option><option>Unassessed</option>
+        </select>
+      </label>
+      <span id="rowCount" class="muted small"></span>
+    </div>
+    <div class="table-wrap">
+      <table id="worksheet">
+        <thead>
+          <tr>
+            <th>Element</th><th>STRIDE</th><th>Threat</th>
+            <th>Likelihood</th><th>Impact</th><th>Inherent</th>
+            <th>Mitigation (ASVS-mapped)</th>
+            <th>Residual L</th><th>Residual I</th><th>Residual</th>
+            <th>Status</th><th>Notes</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>4 · Assumptions</h2>
+      <p class="muted small">One per line. A threat model without stated assumptions is hiding its scope.</p>
+      <textarea id="assumptions" rows="7" aria-label="Assumptions, one per line"></textarea>
+    </div>
+    <div class="card">
+      <h2>5 · Open questions</h2>
+      <p class="muted small">One per line. Unanswered questions become unexamined risk — capture them in the room.</p>
+      <textarea id="openQuestions" rows="7" aria-label="Open questions, one per line"></textarea>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Method, honestly</h2>
+    <ul class="muted">
+      <li><strong>STRIDE-per-element</strong> guarantees systematic coverage of the diagram — not completeness of imagination. Pair it with attack trees / abuse cases for business-logic and insider paths.</li>
+      <li><strong>Likelihood × impact</strong> is an ordinal prioritisation aid, not a probability or expected-loss figure.</li>
+      <li><strong>ASVS mapping</strong> aligns mitigations to OWASP ASVS-style control areas for discussion. It is not certification, verification, or a compliance claim.</li>
+      <li>Residual risk only drops when a mitigation is implemented <em>and tested</em>.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>Threat Model Workshop — lab project by Ayomide Titus Alonge, Ibadan, Nigeria. Fictional templates, honest labels. State saves in your browser only.</p>
+</footer>
+
+<script src="src/core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

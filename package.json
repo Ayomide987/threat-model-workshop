@@ -1,0 +1,1 @@
+{"description":"Interactive STRIDE-per-element threat-modelling workshop with fictional templates, SVG data-flow diagrams, risk scoring and Markdown report export. Lab project.","engines":{"node":">=18"},"name":"threat-model-workshop","private":true,"scripts":{"report":"node scripts/generate-sample.js","start":"node server.js","test":"node test/run-tests.js"},"version":"1.0.0"}
